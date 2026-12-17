@@ -16,3 +16,15 @@
 - 👤 [Explore the creator's projects](https://go.ondev.store/wjr5586-ops).
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
+
+## Yesterday's Things
+
+A complete, browser-playable after-hours school scavenger game. Recover six keepsakes, avoid the Archive Keeper, then escape through the front doors.
+
+- **Move:** WASD or arrow keys
+- **Hurry:** hold Shift (makes noise)
+- **Hide / exit:** E
+- **Floor plan:** M or the map button
+- **Touch:** on-screen directional and action buttons appear on small screens
+
+Open `index.html` in a browser, or serve this folder with any static web server.

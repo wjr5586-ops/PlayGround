@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101510">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23415743'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-size='42' fill='%23d8e6a3'%3EY%3C/text%3E%3C/svg%3E">
+  <title>Yesterday's Things — an after-hours archive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Yesterday's Things home"><span class="brand-mark">Y</span><span>YESTERDAY'S THINGS<small>THE AFTER-HOURS ARCHIVE</small></span></a>
+      <div class="top-status"><span class="status-dot"></span> ARCHIVE SHIFT <b>01</b></div>
+      <button class="icon-button" id="soundToggle" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section class="game-layout">
+      <aside class="sidebar">
+        <div class="chapter-label">FIELD NOTES <span>NO. 07</span></div>
+        <h1>Some things<br>are worth<br><em>remembering.</em></h1>
+        <p class="intro">The old school is being cleared out tonight. Find the keepsakes before the Archive Keeper finds you.</p>
+        <div class="objective-card">
+          <div class="objective-heading"><span class="tiny-icon">✳</span> YOUR ERRAND</div>
+          <div id="objectiveText">Recover the 6 lost things, then make it to the front doors.</div>
+          <div class="collect-row" id="collectRow" aria-label="Keepsake collection"></div>
+        </div>
+        <div class="keeper-card"><div class="keeper-avatar">◉</div><div><strong>THE KEEPER</strong><small id="keeperStatus">Somewhere in the stacks</small></div><i class="pulse"></i></div>
+        <div class="lower-note"><span>✦</span> TAKE ONLY MEMORIES<br><small>PLEASE SIGN OUT BEFORE LEAVING</small></div>
+      </aside>
+      <div class="play-area">
+        <div class="game-hud">
+          <div class="hud-cell"><small>TIME IN ARCHIVE</small><strong id="timer">00:00</strong></div>
+          <div class="hud-cell noise-cell"><small>FOOTSTEPS</small><div class="noise-meter"><i id="noiseFill"></i></div><b id="noiseLabel">QUIET</b></div>
+          <div class="hud-cell floor-cell"><small>LOCATION</small><strong id="location">EAST WING</strong></div>
+          <button id="mapButton" class="map-button" aria-label="Toggle map">▦</button>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="game" aria-label="Top-down school archive game"></canvas>
+          <div class="vignette"></div>
+          <div class="map-panel" id="mapPanel"><div class="map-title">FLOOR PLAN <span>✕</span></div><canvas id="miniMap"></canvas><div class="map-legend"><i class="you-dot"></i> YOU <i class="keeper-dot"></i> KEEPER <i class="relic-dot"></i> KEEPSAKE</div></div>
+          <div class="toast" id="toast"></div>
+          <div class="screen-overlay show" id="startScreen">
+            <div class="overlay-card start-card"><div class="eyebrow">A LITTLE GAME ABOUT THE THINGS WE KEEP</div><div class="big-title">YESTERDAY'S<br><em>THINGS</em></div><p>The lights are out. The halls are quiet.<br>Somewhere inside, the old memories are waiting.</p><div class="key-guide"><span><b>W A S D</b> MOVE</span><span><b>SHIFT</b> HURRY</span><span><b>E</b> HIDE / EXIT</span></div><button id="startButton" class="start-button">ENTER THE SCHOOL <span>→</span></button><div class="smallprint">BEST PLAYED WITH SOUND · TAKE A DEEP BREATH</div></div>
+          </div>
+          <div class="screen-overlay" id="endScreen"><div class="overlay-card end-card"><div class="eyebrow" id="endEyebrow">THE ARCHIVE IS CLOSED</div><div class="big-title" id="endTitle">WELL<br><em>REMEMBERED.</em></div><p id="endText"></p><button id="againButton" class="start-button">TRY ANOTHER SHIFT <span>↻</span></button></div></div>
+          <div class="mobile-controls" id="mobileControls"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><div class="mobile-actions"><button id="sprintTouch">HURRY</button><button id="interactTouch">HIDE<br><small>/ EXIT</small></button></div></div>
+          <div class="interaction-hint" id="interactionHint">E &nbsp; HIDE IN LOCKER</div>
+        </div>
+        <div class="bottom-bar"><span><b>TIP</b> &nbsp; RUNNING makes noise. Use lockers to let the Keeper pass.</span><span class="seed-label">A SCHOOL DAY, LONG AGO&nbsp; <i>✳</i></span></div>
+      </div>
+    </section>
+    <footer><span>AN UNOFFICIAL LITTLE HOMAGE TO STRANGE OLD GAMES</span><span>© THE MEMORY DEPARTMENT &nbsp;·&nbsp; EST. 1999</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
